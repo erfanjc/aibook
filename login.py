@@ -1,23 +1,16 @@
-def login(username: str, password: str) -> bool:
-    """Return True if the credentials match."""
-    valid_username = "admin"
-    valid_password = "password"
-    return username == valid_username and password == valid_password
+#!/usr/bin/env bash
 
+# Simple Bash login example.
+USERNAME="admin"
+PASSWORD="password"
 
-if __name__ == "__main__":
-    attempts = 3
+read -rp "Username: " entered_username
+read -rsp "Password: " entered_password
+printf '\n'
 
-    while attempts > 0:
-        username = input("Username: ")
-        password = input("Password: ")
-
-        if login(username, password):
-            print("Login successful!")
-            break
-
-        attempts -= 1
-        if attempts:
-            print(f"Invalid credentials. {attempts} attempt(s) remaining.")
-        else:
-            print("Login failed. No attempts remaining.")
+if [[ "$entered_username" == "$USERNAME" && "$entered_password" == "$PASSWORD" ]]; then
+    echo "Login successful. Welcome, $USERNAME!"
+else
+    echo "Login failed: incorrect username or password." >&2
+    exit 1
+fi
